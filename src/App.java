@@ -9,9 +9,11 @@ public class App {
 
         ArrayList<String> tarefas = new ArrayList<>();
 
-        menu();
+        do {
 
-        selecao();
+            menu();
+
+        } while (selecao(tarefas) != 0);
 
     }
 
@@ -31,8 +33,8 @@ public class App {
 
     }
 
-    public static void selecao() {
-        
+    public static int selecao(ArrayList<String> tarefas) {
+
         int selecao = sc.nextInt();
 
         switch (selecao) {
@@ -53,6 +55,8 @@ public class App {
                 break;
 
         }
+
+        return selecao;
 
     }
 
