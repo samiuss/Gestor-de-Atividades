@@ -36,22 +36,22 @@ public class App {
     public static int selecao(ArrayList<String> tarefas) {
 
         int selecao = sc.nextInt();
+        System.out.println("﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌");
 
         switch (selecao) {
             case 1:
-                arrolarTarefas();
+                elencarAtividades(tarefas);
                 break;
-            case 2: 
-                introduzirTarefa();
+            case 2:
+                registrarAtividade(tarefas);
                 break;
             case 3:
-                alegarConclusão();
+                assinalarFinalizada(tarefas);
                 break;
             case 4:
-                extirparTarefa();
+                suprimirAtividade(tarefas);
                 break;
             default:
-                System.out.println("Por obséquio, selecione apenas uma das alternativas a ti apresentadas.");
                 break;
 
         }
