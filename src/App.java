@@ -60,12 +60,162 @@ public class App {
 
     }
 
-    public static void arrolarTarefas() {}
+    public static void elencarAtividades(ArrayList<String> tarefas) {
 
-    public static void introduzirTarefa() {}
+        if (tarefas.isEmpty() == true) {
 
-    public static void alegarConclusão() {}
+            System.out.println("⤷ Inexistem encargos registrados até a presente ocasião.");
+            System.out.println();
 
-    public static void extirparTarefa() {}
+            try {
+
+                Thread.sleep(2000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        } else {
+
+            for (int i = 0; i < tarefas.size(); i++) {
+
+                System.out.println((i + 1) + " ¦ " + tarefas.get(i));
+                System.out.println();
+
+            }
+
+            try {
+
+                Thread.sleep(5000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        }
+
+    }
+
+    public static void registrarAtividade(ArrayList<String> tarefas) {
+
+        System.out.println("Digne-se a conferir uma denominação ao encargo em apreço:");
+        System.out.println();
+
+        sc.nextLine();
+        tarefas.add(sc.nextLine() + " ¦ Estado: Não Finalizada");
+        System.out.println("﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌");
+        System.out.println("⤷ Tarefa Registrada com Sucesso!");
+
+        try {
+
+            Thread.sleep(2000);
+
+        } catch (InterruptedException e) {
+
+            Thread.currentThread().interrupt();
+
+        }
+
+    }
+
+    public static void assinalarFinalizada(ArrayList<String> tarefas) {
+
+        if (tarefas.isEmpty() == true) {
+
+            System.out.println("⤷ Inexistem encargos registrados até a presente ocasião.");
+
+            try {
+
+                Thread.sleep(2000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        } else {
+
+            System.out.println("Digne-se a assinalar o encargo cuja conclusão deseja atestar:");
+            System.out.println();
+
+            elencarAtividades(tarefas);
+
+            int concluir = (sc.nextInt() - 1);
+            System.out.println("﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌");
+
+            for (int i = 0; i < tarefas.size(); i++) {
+
+                if (concluir == i) {
+
+                    tarefas.set(i, tarefas.get(i).replace("Não Finalizada", "Finalizada"));
+                    System.out.println("⤷ Conclusão do encargo devidamente atestada com pleno êxito.");
+                    System.out.println();
+
+                }
+
+            }
+
+            try {
+
+                Thread.sleep(4000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        }
+
+    }
+
+    public static void suprimirAtividade(ArrayList<String> tarefas) {
+
+        if (tarefas.isEmpty() == true) {
+
+            System.out.println("⤷ Inexistem encargos registrados até a presente ocasião.");
+
+            try {
+
+                Thread.sleep(2000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        } else {
+
+            System.out.println("Por gentileza, eleja a atividade a ser suprimida:");
+            System.out.println();
+
+            elencarAtividades(tarefas);
+
+            int suprimir = sc.nextInt();
+            System.out.println("﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌﹌");
+
+            tarefas.remove((suprimir - 1));
+
+            System.out.println("⤷ Atividade devidamente suprimida com êxito.");
+
+            try {
+
+                Thread.sleep(3000);
+
+            } catch (InterruptedException e) {
+
+                Thread.currentThread().interrupt();
+
+            }
+
+        }
+
+    }
 
 }
