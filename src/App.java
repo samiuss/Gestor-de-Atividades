@@ -7,8 +7,10 @@ public class App {
 
     public static void main(String[] args) {
 
+        //Cria a lista que vai ser utilizada para realizar operações
         ArrayList<String> tarefas = new ArrayList<>();
 
+        //Loop que retorna o programa ao menu após realizar uma operação
         do {
 
             menu();
@@ -17,6 +19,7 @@ public class App {
 
     }
 
+    //Método que imprime o nome da aplicação e de suas operações possíveis
     public static void menu() {
 
         System.out.println();
@@ -33,6 +36,7 @@ public class App {
 
     }
 
+    //Método que lê a entrada fornecida pelo usuário e executa a operação correspondente
     public static int selecao(ArrayList<String> tarefas) {
 
         int selecao = sc.nextInt();
@@ -56,10 +60,12 @@ public class App {
 
         }
 
+        //Retorna a entrada para o while no main; define se o programa termina ou continua
         return selecao;
 
     }
 
+    //Método que lista as atividades registradas, com seu "id" e estado de conclusão
     public static void elencarAtividades(ArrayList<String> tarefas) {
 
         if (tarefas.isEmpty() == true) {
@@ -100,6 +106,7 @@ public class App {
 
     }
 
+    //Método que registra uma atividade em formato String no ArrayList 'tarefas'; Defina o 'estado' como 'não finalizado'
     public static void registrarAtividade(ArrayList<String> tarefas) {
 
         System.out.println("Digne-se a conferir uma denominação ao encargo em apreço:");
@@ -122,6 +129,7 @@ public class App {
 
     }
 
+    //Método que de acordo com o id de atividade fornecido pelo usuário, muda o estado dessa atividade para 'finalizado'
     public static void assinalarFinalizada(ArrayList<String> tarefas) {
 
         if (tarefas.isEmpty() == true) {
@@ -174,6 +182,7 @@ public class App {
 
     }
 
+    //Método que exclue uma atividade de acordo o id de atividade fornecido pelo usuário
     public static void suprimirAtividade(ArrayList<String> tarefas) {
 
         if (tarefas.isEmpty() == true) {
@@ -218,4 +227,5 @@ public class App {
 
     }
 
+/* Em alguns métodos são adicionados Sleep Threads (dentro de Try Catches para o tratamento de exceções) para dinamizar a visualização do êxito da realização das operações requisitadas; Os tempos variam de acordo com a importância da saída e quantidade de itens, esses valores podem ser alterados futuramente. */
 }
